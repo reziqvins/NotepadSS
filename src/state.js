@@ -14,6 +14,7 @@ export const state = {
   lastSelectedLine: null,
   theme: 'dark',
   screenshotScope: 'full', // 'full' | 'selection' | 'range'
+  batchHighlightNonZero: true,
   // Search state
   searchQuery: '',
   searchMatches: [], // array of { lineIndex, charIndex, length }

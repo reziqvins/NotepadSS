@@ -21,6 +21,7 @@ export const elements = {
   get progressOverlay() { return document.getElementById('progressOverlay'); },
   get progressText() { return document.getElementById('progressText'); },
   get screenshotModal() { return document.getElementById('screenshotModal'); },
+  get batchReportModal() { return document.getElementById('batchReportModal'); },
   get hidePanelBtn() { return document.getElementById('hidePanelBtn'); }
 };
 

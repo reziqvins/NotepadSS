@@ -34,6 +34,9 @@
         <div class="dropdown-item" onclick="copyScreenshot('selection')">
           Salin Gambar ke Clipboard <span class="shortcut">Ctrl+Shift+C</span>
         </div>
+        <div class="dropdown-item" onclick="showBatchReportModal()">
+          Screenshot per Kode Report (ZIP)
+        </div>
         <div class="dropdown-separator"></div>
         <div class="dropdown-item" onclick="closeCurrentTab()">
           Tutup Tab <span class="shortcut">Ctrl+W</span>
@@ -124,6 +127,9 @@
     </button>
     <button class="toolbar-btn primary-snip-btn" id="openSnipBtn" onclick="openSnippingToolDirectly()" title="Buka Windows 11 Snipping Tool (Edit, Anotasi & Salin)">
       ✂️ Snipping Tool
+    </button>
+    <button class="toolbar-btn accent-btn" id="batchReportBtn" onclick="showBatchReportModal()" title="Screenshot otomatis setiap KODE REPORT, beri nama sesuai kode, lalu unduh sebagai ZIP">
+      🗂️ Shot per Report (ZIP)
     </button>
     <button class="toolbar-btn" onclick="showScreenshotModal()" title="Opsi Screenshot Lengkap (F5)">
       ⚙ Opsi (F5)
@@ -343,6 +349,41 @@
         <button class="btn" style="background:var(--bg-hover);" onclick="closeScreenshotModal()">Batal</button>
         <button class="btn" style="background:#0078d4; font-weight:600;" onclick="captureScreenshotAndCopy()">✂️ Salin & Buka Snipping Tool</button>
         <button class="btn" onclick="captureScreenshot()">📸 Simpan ke File</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BATCH REPORT SCREENSHOT MODAL -->
+  <div class="modal-overlay" id="batchReportModal" onclick="if(event.target===this) closeBatchReportModal()">
+    <div class="modal" style="width:460px;">
+      <div class="modal-header">
+        <span>🗂️ Screenshot per Kode Report (ZIP)</span>
+        <div class="side-panel-close" onclick="closeBatchReportModal()">✕</div>
+      </div>
+      <div class="modal-body">
+        <div class="batch-report-summary" id="batchReportSummary">
+          Siap memproses kode report pada file aktif
+        </div>
+
+        <div style="font-size:12px; color:var(--text-secondary); margin-bottom:8px;">
+          Opsi Highlight Otomatis:
+        </div>
+
+        <button type="button" class="batch-hl-toggle-btn active" id="batchHighlightToggleBtn" onclick="toggleBatchHighlight()" aria-pressed="true">
+          <span class="batch-hl-icon" id="batchHighlightIcon">🔵</span>
+          <span class="batch-hl-info">
+            <span class="batch-hl-title">Highlight Biru Baris Nilai ≠ 0 (03A &amp; 06A)</span>
+            <span class="batch-hl-desc" id="batchHighlightDesc">Aktif — klik tombol ini untuk menonaktifkan highlight biru</span>
+          </span>
+          <span class="batch-hl-right">
+            <span class="batch-hl-badge" id="batchHighlightBadge">AKTIF</span>
+            <span class="batch-hl-switch"><span class="batch-hl-knob"></span></span>
+          </span>
+        </button>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" style="background:var(--bg-hover);" onclick="closeBatchReportModal()">Batal</button>
+        <button class="btn" style="background:#0078d4; font-weight:600;" onclick="startBatchReportFromModal()">🗂️ Mulai Screenshot &amp; Unduh ZIP</button>
       </div>
     </div>
   </div>

@@ -109,6 +109,14 @@ import {
   snipCopyText
 } from './snippingTool.js';
 import { setupKeyboardShortcuts } from './shortcuts.js';
+import {
+  showBatchReportModal,
+  closeBatchReportModal,
+  toggleBatchHighlight,
+  startBatchReportFromModal,
+  batchReportScreenshotZip,
+  detectReports
+} from './batchReport.js';
 
 // Inject editor callbacks to break circular dependencies.
 // All imports are hoisted and fully evaluated before these lines run.
@@ -201,6 +209,12 @@ const exportedFunctions = {
   captureScreenshotAndCopy,
   doCapture,
   wrapText,
+  showBatchReportModal,
+  closeBatchReportModal,
+  toggleBatchHighlight,
+  startBatchReportFromModal,
+  batchReportScreenshotZip,
+  detectReports,
 
   // Snipping Tool
   initFluentColorGrids,

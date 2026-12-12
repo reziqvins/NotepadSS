@@ -11,6 +11,7 @@ import { openSearch, closeSearch, findNext, findPrev } from './search.js';
 import { toggleWordWrap, zoomIn, zoomOut, resetZoom } from './view.js';
 import { updateRowSelectionDOM, updateSelectionBar } from './editor.js';
 import { closeSnippingModal, snipUndo, snipRedo, snipCopyImage, snipSaveImage, selectSnipTool } from './snippingTool.js';
+import { closeBatchReportModal } from './batchReport.js';
 
 export function setupKeyboardShortcuts() {
   document.addEventListener('keydown', (e) => {
@@ -178,6 +179,7 @@ export function setupKeyboardShortcuts() {
         closeSearch();
       } else {
         closeScreenshotModal();
+        closeBatchReportModal();
         closeAllMenus();
       }
       return;
